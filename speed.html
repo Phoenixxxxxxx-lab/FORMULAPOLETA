@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Замер скорости</title>
+<style>body{font:16px/1.5 -apple-system,Segoe UI,Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;background:#0B0E15;color:#EEF1F7}button{font:inherit;padding:10px 18px;border-radius:10px;border:0;background:#C0306A;color:#fff;cursor:pointer}pre{background:#141A26;padding:14px;border-radius:10px;white-space:pre-wrap}</style></head>
+<body><h1>Замер скорости</h1><p>Скачивает по 6 МБ с двух серверов и показывает время. Нажмите кнопку и подождите до минуты.</p>
+<button id="go">Начать замер</button><pre id="out">Ждёт запуска</pre>
+<script>
+var R2="https://quiet-sea-4cf7.nazarkinmax.workers.dev/v/speedtest.mp4?e=1797006334319&s=0f81da82536ee1a6633c929b91801f85";
+var GH='/hero.mp4';
+var out=document.getElementById('out'),log=function(t){out.textContent+='\n'+t};
+function one(name,url,opt){return new Promise(function(res){var t0=performance.now(),first=0,got=0,to=setTimeout(function(){res(name+': не уложилось в 60 секунд (получено '+(got/1e6).toFixed(1)+' МБ)')},60000);
+fetch(url,opt).then(function(r){first=performance.now()-t0;var rd=r.body.getReader();return (function pump(){return rd.read().then(function(x){if(x.done)return;got+=x.value.length;return pump()})})()}).then(function(){clearTimeout(to);var s=(performance.now()-t0)/1000;res(name+': ответ через '+Math.round(first)+' мс, всего '+s.toFixed(1)+' с, '+(got*8/1e6/s).toFixed(1)+' Мбит/с')}).catch(function(e){clearTimeout(to);res(name+': ошибка '+e.message)})})}
+document.getElementById('go').onclick=function(){out.textContent='Идёт замер...';var c=navigator.connection||{};
+log('Связь: '+(c.effectiveType||'?')+', около '+(c.downlink||'?')+' Мбит/с, задержка '+(c.rtt||'?')+' мс');
+one('GitHub (с сайта)',GH+'?z='+Math.random(),{headers:{Range:'bytes=0-5999999'},cache:'no-store'}).then(function(a){log(a);return one('R2 (Cloudflare)',R2+'&z='+Math.random(),{cache:'no-store'})}).then(function(b){log(b);log('Готово. Пришлите этот текст или снимок экрана.')})};
+</script></body></html>
