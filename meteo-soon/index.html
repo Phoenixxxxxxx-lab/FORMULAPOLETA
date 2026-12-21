@@ -92,6 +92,11 @@ h1 em { font-style: normal; color: transparent; background: linear-gradient(100d
 .card h3 { margin: 0; font-size: 1.12rem; font-weight: 600; line-height: 1.25; }
 .card p { margin: 0; font-size: .82rem; line-height: 1.55; color: rgba(255,255,255,.8); }
 
+.staff { display: flex; justify-content: center; margin-top: 26px; }
+.staff a { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 7px 8px 7px 20px; border-radius: 999px; font-size: .86rem; font-weight: 500; color: var(--ink); text-decoration: none; border: 1px solid rgba(var(--rgb),.6); background: linear-gradient(180deg, rgba(var(--rgb),.2), rgba(var(--rgb),.07)); box-shadow: 0 0 0 1px rgba(var(--rgb),.12), 0 0 26px rgba(var(--rgb),.38), inset 0 1px 0 rgba(255,255,255,.22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: box-shadow .3s, transform .3s, border-color .3s; }
+.staff a b { font-weight: 700; font-size: .8rem; padding: 8px 16px; border-radius: 999px; color: #10140A; background: var(--acc); box-shadow: 0 0 18px rgba(var(--rgb),.65); }
+.staff a:hover, .staff a:focus-visible { transform: translateY(-2px); border-color: var(--acc); box-shadow: 0 0 0 1px rgba(var(--rgb),.3), 0 0 44px rgba(var(--rgb),.62), inset 0 1px 0 rgba(255,255,255,.3); outline: none; }
+@media (max-width: 560px) { .staff a { flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 26px; text-align: center; } }
 footer { max-width: 1240px; margin: 0 auto; padding: 22px max(24px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
   border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .74rem; line-height: 1.5; color: var(--ink3); }
 footer span:last-child { user-select: all; }
@@ -124,6 +129,7 @@ footer span:last-child { user-select: all; }
       <p class="brandline fade" style="--d:1.05s">Авиационная метеорология</p>
       <h1 aria-label="Скоро здесь будет метеорология."><span class="w" style="--i:0">Скоро</span> <span class="w" style="--i:1">здесь</span> <span class="w" style="--i:2">будет</span><br><em class="w" style="--i:3">метеорология.</em></h1>
       <p class="sub fade" style="--d:1.5s">Атмосфера, облака, ветер и опасные явления погоды – от формулы до метеосводки и решения на вылет. Проект по авиационной метеорологии готовится к открытию.</p>
+      <div class="staff fade" style="--d:1.7s"><a href="https://formula-poleta.ru/meteo/">Вы администратор или тестировщик?<b>Войти по паролю</b></a></div>
     </div>
   </div>
   <p class="go-p fade" style="--d:1.8s">Загляните в основное направление «Формулы полёта».</p>
